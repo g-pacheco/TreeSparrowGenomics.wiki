@@ -8,13 +8,21 @@ N_IND=`cat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSp
 ##### Filters `.beagle` file for `Autosomes` chromosomes:
 
 ```
-zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list - | pigz -p 2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.OnlyAutosomes.beagle.gz
+zgrep -v "chrZ" /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.beagle.gz | pigz -p 2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.OnlyAutosomes.beagle.gz
 ```
 
-##### Filters `.beagle` file for `Sexual` chromosomes:
+##### Runs PCA:
 
 ```
-zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list - | pigz -p 2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.OnlySexual.beagle.gz
+/cluster/home/georgep/Software/PCAone/PCAone \
+--beagle /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.OnlyAutosomes.beagle.gz \
+--pcangsd --svd 0 --threads 52 --verbose --out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/PCA/TreeSparrowGenomics.OnlyAutosomes
 ```
 
-zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.beagle.gz | awk 'NR==FNR{patterns[$1]++} NR!=FNR && (FNR == 1 || match($1, pattern)){print}' pattern_file=/cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list - | pigz -p 2 > cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.OnlySexual.beagle.gz
+```
+awk '{split($0,a,"/"); print a[10]}' /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/TreeSparrowGenomics.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/PCA/TreeSparrowGenomics.labels
+```
+
+
+
+
