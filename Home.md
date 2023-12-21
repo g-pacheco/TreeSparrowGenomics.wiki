@@ -1,3 +1,8 @@
+```
+~/Scripts/paleomix_summary2tsv.sh -t 1 /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/ | tr -d "#" | sed 's/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/2; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/3; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/4; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/5; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/6; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/7; s/HouseSparrow_18-11-14_Masked/TreeSparrow_PacBio_V2/8' | tr "(" "_" | tr -d ")" | grep -v "PDOM2022NLD0070M\|PDOM2022NLD0079M" | grep -v "Crotone\|FR0\|Guglionesi\|KAZ\|Lesina\|PDOM\|PD\|PI" > TreeSparrow--Stats.txt
+```
+
+
 ##### Runs ANGSD:
 
 ```
