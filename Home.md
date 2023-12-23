@@ -1,6 +1,6 @@
 # Tree Sparrow Genomics | Pipeline
 
-#### **George Pacheco** [![Foo](https://github.com/g-pacheco/TreeSparrowGenomics/blob/main/FPG--Pipeline/FPG--GitHubAuxiliaryFiles/ORCIDGreenRoundIcon.png)](https://orcid.org/0000-0002-9367-6813)
+#### **George Pacheco** [![Foo](https://github.com/g-pacheco/TreeSparrowGenomics/blob/main/TreeSparrowGenomics--Pipeline/TreeSparrowGenomics--GitHubAuxiliaryFiles/ORCIDGreenRoundIcon.png)](https://orcid.org/0000-0002-9367-6813)
 
 
 > Documentation outlining the pipeline's workflow.  
